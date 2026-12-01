@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD Roshan Thapa 🎈</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        :root {
+            --primary-blue: #007bff;
+            --dark-blue: #001f3f;
+            --neon-blue: #00d4ff;
+            --text-color: #e0e0e0;
+            --accent-gold: #ffd700;
+            --hot-pink: #ff007f;
+        }
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #000, var(--dark-blue), #000);
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        .hero {
+            padding: 80px 20px 40px;
+            background: radial-gradient(circle, rgba(0, 123, 255, 0.25) 0%, transparent 70%);
+            position: relative;
+        }
+        h1 {
+            font-size: 4.5rem;
+            color: var(--neon-blue);
+            text-shadow: 0 0 20px var(--primary-blue), 0 0 40px var(--primary-blue);
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        .message {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+            font-weight: 300;
+        }
+        .buttons-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .btn {
+            background: transparent;
+            color: var(--accent-gold);
+            border: 2px solid var(--accent-gold);
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+        .btn:hover {
+            background: var(--accent-gold);
+            color: #000;
+            box-shadow: 0 0 20px var(--accent-gold);
+            transform: translateY(-3px);
+        }
+        .btn-pink {
+            color: var(--hot-pink);
+            border-color: var(--hot-pink);
+        }
+        .btn-pink:hover {
+            background: var(--hot-pink);
+            color: #fff;
+            box-shadow: 0 0 20px var(--hot-pink);
+        }
+
+        /* Interactive Cake Section */
+        .cake-section {
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.4);
+            margin: 40px auto;
+            max-width: 600px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+        }
+        .cake-container {
+            font-size: 5rem;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .cake-container:hover {
+            transform: scale(1.05);
+        }
+        #cakeStatus {
+            font-size: 1.2rem;
+            color: var(--neon-blue);
+            margin-top: 15px;
+            min-height: 30px;
+            font-weight: 600;
+        }
+
+        /* Wish Wall / Interactive Messages */
+        .wish-section {
+            padding: 40px 20px;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+        .wish-input-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        input[type="text"] {
+            padding: 12px 20px;
+            font-size: 1rem;
+            border-radius: 30px;
+            border: 1px solid var(--primary-blue);
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            outline: none;
+            width: 60%;
+        }
+        input[type="text"]:focus {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+        #wishesList {
+            margin-top: 25px;
+            text-align: left;
+            max-height: 200px;
+            overflow-y: auto;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 10px;
+        }
+        .wish-item {
+            background: rgba(0, 123, 255, 0.1);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid var(--neon-blue);
+            animation: fadeIn 0.5s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Gallery */
+        .gallery-title {
+            font-size: 2.5rem;
+            color: var(--neon-blue);
+            margin-top: 60px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px var(--primary-blue);
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            padding: 20px 40px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .photo-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            border-radius: 20px;
+            border: 1px solid var(--primary-blue);
+            transition: 0.4s;
+            overflow: hidden;
+        }
+        .photo-card:hover {
+            transform: translateY(-15px) rotate(2deg);
+            box-shadow: 0 0 30px var(--neon-blue);
+        }
+        img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+        footer {
+            padding: 40px;
+            color: var(--neon-blue);
+            font-weight: bold;
+            font-size: 1.2rem;
+            border-top: 1px solid rgba(0, 123, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <audio id="birthdayAudio" loop>
+        <source src="birthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="hero">
+        <h1>Happy Birthday, Roshan! 👑</h1>
+        <p class="message">To my best friend—the legend himself. Keep being that cool, unstoppable force. May this year be filled with epic goals, Ws, and unforgettable moments.</p>
+
+        <div class="buttons-group">
+            <button class="btn" id="musicBtn" onclick="toggleMusic()">🎵 Play Music</button>
+            <button class="btn btn-pink" onclick="launchConfetti()">✨ Throw Confetti</button>
+        </div>
+    </div>
+
+    <!-- Interactive Birthday Cake Section -->
+    <div class="cake-section">
+        <h2>Make a Birthday Wish & Cut the Cake! 🎂</h2>
+        <div class="cake-container" onclick="cutCake()" id="cakeEmoji" title="Click to cut the cake!">
+            🎂🔥
+        </div>
+        <div id="cakeStatus">Click the cake to blow out the candles & cut a slice!</div>
+    </div>
+
+    <!-- Memories / Wishes Wall -->
+    <div class="wish-section">
+        <h2>Drop a Memory / Birthday Wish 📝</h2>
+        <div class="wish-input-group">
+            <input type="text" id="wishInput" placeholder="Write something legendary..." />
+            <button class="btn" onclick="addWish()">Post</button>
+        </div>
+        <div id="wishesList">
+            <div class="wish-item">👑 Roshan is an absolute legend! Happy Birthday!</div>
+            <div class="wish-item">🔥 Wishing you another year of major Ws and epic memories!</div>
+        </div>
+    </div>
+
+    <h2 class="gallery-title">Legendary Moments 📸</h2>
+    <div class="gallery">
+        <div class="photo-card"><img src="photo1.jpg" alt="Roshan"></div>
+        <div class="photo-card"><img src="photo2.jpg" alt="Roshan"></div>
+        <div class="photo-card"><img src="photo3.jpg" alt="Roshan"></div>
+        <div class="photo-card"><img src="photo4.jpg" alt="Roshan"></div>
+        <div class="photo-card"><img src="photo5.jpg" alt="Roshan"></div>
+        <div class="photo-card"><img src="photo6.jpg" alt="Roshan"></div>
+        <div class="photo-card"><img src="photo7.jpg" alt="Roshan"></div>
+        <div class="photo-card"><img src="photo8.jpg" alt="Roshan"></div>
+    </div>
+
+    <footer>
+        Stay Legendary, Roshan. 🚀
+    </footer>
+
+    <!-- Canvas Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        // Music toggle functionality
+        function toggleMusic() {
+            const audio = document.getElementById('birthdayAudio');
+            const btn = document.getElementById('musicBtn');
+            if (audio.paused) {
+                audio.play().then(() => {
+                    btn.innerText = '⏸️ Pause Music';
+                }).catch(e => {
+                    alert('Click anywhere or interact first to allow audio playback!');
+                });
+            } else {
+                audio.pause();
+                btn.innerText = '🎵 Play Music';
+            }
+        }
+
+        // Confetti effect
+        function launchConfetti() {
+            confetti({
+                particleCount: 120,
+                spread: 80,
+                origin: { y: 0.6 }
+            });
+        }
+
+        // Interactive Cake Cutting
+        let cakeCut = false;
+        function cutCake() {
+            const cakeEmoji = document.getElementById('cakeEmoji');
+            const cakeStatus = document.getElementById('cakeStatus');
+
+            if (!cakeCut) {
+                cakeEmoji.innerText = '🍰🎉';
+                cakeStatus.innerText = '🕯️ Candles blown out! Cake sliced! Time to celebrate! 🥳';
+                cakeCut = true;
+                launchConfetti();
+            } else {
+                cakeEmoji.innerText = '🎂🔥';
+                cakeStatus.innerText = 'Click the cake to blow out the candles & cut a slice!';
+                cakeCut = false;
+            }
+        }
+
+        // Wish Wall Functionality
+        function addWish() {
+            const input = document.getElementById('wishInput');
+            const text = input.value.trim();
+            if (text === '') return;
+
+            const list = document.getElementById('wishesList');
+            const newItem = document.createElement('div');
+            newItem.className = 'wish-item';
+            newItem.innerText = '✨ ' + text;
+
+            list.prepend(newItem);
+            input.value = '';
+            launchConfetti();
+        }
+
+        // Allow pressing Enter to submit wish
+        document.getElementById('wishInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                addWish();
+            }
+        });
+    </script>
+</body>
+</html>
